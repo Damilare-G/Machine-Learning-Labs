@@ -1,0 +1,2 @@
+model,test_acc,params,nonzero_params,MACs_dense,MACs_nonzero,size_dense_KB,size_dense_gzip_KB,size_sparse_csr_KB,size_sparse_csr_gzip_KB,latency_b1_ms,latency_b128_ms,threads
+baseline (BigCNN),0.9254,997434,997434,30031776,30031776,3899.2,3620.9,7799.0,3665.0,3.281,173.3222,4

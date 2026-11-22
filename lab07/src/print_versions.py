@@ -1,0 +1,30 @@
+"""Global rule: print Python and every library version. Writes results/versions.txt as UTF-8 itself
+(do NOT use PowerShell '>' redirection: it writes UTF-16 and graders may see garbage)."""
+import platform
+import sys
+from importlib import metadata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = Path(__file__).resolve().parents[1] / "results" / "versions.txt"
+
+
+def main():
+    lines = [f"Python: {sys.version}", f"Platform: {platform.platform()}"]
+    names = []
+    req = ROOT / "requirements.txt"
+    if req.exists():
+        names = [l.split("==")[0].strip() for l in req.read_text(encoding="utf-8").splitlines()
+                 if l.strip() and not l.startswith("#")]
+    for n in sorted(set(names + ["PyYAML"]), key=str.lower):
+        try:
+            lines.append(f"{n}=={metadata.version(n)}")
+        except metadata.PackageNotFoundError:
+            lines.append(f"{n}: NOT INSTALLED")
+    OUT.parent.mkdir(exist_ok=True)
+    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()

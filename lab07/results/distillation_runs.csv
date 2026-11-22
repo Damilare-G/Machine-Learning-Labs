@@ -1,0 +1,7 @@
+seed,mode,test_acc,final_val_acc
+42,plain,0.9158,0.9162
+42,distilled,0.9124,0.9178
+43,plain,0.9071,0.9148
+43,distilled,0.9122,0.9156
+44,plain,0.9152,0.9164
+44,distilled,0.9118,0.9188

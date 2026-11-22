@@ -1,0 +1,27 @@
+# Lab 7 configuration. Every script reads this file. Set quick: true (or run with --quick) for a fast smoke test.
+quick: false
+seed: 42
+data:
+  batch_size: 128
+baseline:                 # Task 1: oversized CNN (~1M parameters)
+  epochs: 8
+  lr: 0.001
+pruning:                  # Task 2
+  sparsities: [0, 0.25, 0.5, 0.75, 0.9, 0.95]   # unstructured targets (global and layer-wise)
+  structured_fractions: [0.10, 0.25, 0.50]       # fraction of FILTERS removed in each conv layer (L2 norm)
+  finetune_epochs: 3                             # mask fixed during fine-tuning
+  finetune_lr: 0.0005
+distillation:             # Task 4
+  temperature: 4
+  alpha: 0.5
+  student_epochs: 15
+  lr: 0.001
+  seeds: [42, 43, 44]     # 3 seeds: differences of a few tenths of a point are within noise
+  kl_direction: teacher_student   # standard Hinton KL(teacher||student); 'student_teacher' = literal reading of the manual's formula
+latency:                  # global rule: warm up, then median of repeats; single-sample = 100 runs
+  warmup: 5
+  runs_batch1: 100
+  runs_batch128: 20
+energy:                   # Task 5 (codecarbon, offline mode)
+  batches: 100            # batches of 128 per measured loop
+  country_iso_code: POL
