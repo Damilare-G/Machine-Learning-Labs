@@ -1,0 +1,5 @@
+model,checkpoint,onnx_opset,onnx_size_KB,check_images,max_abs_diff,tolerance,within_tolerance,argmax_agreement,ort_test_acc,pytorch_b1_ms,ort_b1_ms,pytorch_b128_ms,ort_b128_ms,ort_version,onnx_version
+baseline,baseline.pt,17,3897.9,256,7.629e-06,1e-04,True,1.0,0.9254,1.782,0.5954,104.5022,41.6636,1.18.0,1.16.1
+baseline ORT int8 (MatMul/Gemm weights),,,1249.9,,,,,,0.925,,0.4276,,47.1312,,
+pruned,structured_0.5.pt,17,1862.9,256,5.722e-06,1e-04,True,1.0,0.9233,1.0942,0.2243,47.1249,13.0959,1.18.0,1.16.1
+distilled,student_distilled.pt,17,390.3,256,7.629e-06,1e-04,True,1.0,0.9124,0.3812,0.0784,17.2921,2.7889,1.18.0,1.16.1

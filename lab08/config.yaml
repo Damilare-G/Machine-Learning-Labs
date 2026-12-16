@@ -1,0 +1,28 @@
+# Lab 8 configuration. Set quick: true (or run with --quick) for a smoke test (NOT for final results).
+quick: false
+seed: 42
+models:                    # Lab 7 checkpoints, looked up in <repo>/data/lab07/
+  baseline: baseline.pt
+  pruned: structured_0.5.pt        # physically smaller dense model; use global_0.9.pt for the masked unstructured one
+  distilled: student_distilled.pt
+quant:
+  backend: auto            # auto -> fbgemm on Intel/AMD, qnnpack on ARM/Apple Silicon (or set it explicitly)
+  calib_images: 500        # Task 3: random TRAINING images
+  calib_batch: 50
+manual:
+  bits: [8, 4, 2]
+latency:                   # global rule: warm up, then median; single-sample = 100 runs
+  warmup: 5
+  runs_batch1: 100
+  runs_batch128: 20
+onnx:
+  opset: 17
+  tolerance: 1.0e-4
+  check_images: 256
+decision:
+  tolerance_pp: 1.0        # Edge/Mobile/TinyML pick the cheapest variant within this many accuracy points of the best feasible one
+budgets:                   # Lab 1 deployment tiers: max size (KB) and max single-sample latency (ms)
+  Cloud:  {size_kb: 512000, latency_ms: 100}
+  Edge:   {size_kb: 51200,  latency_ms: 50}
+  Mobile: {size_kb: 10240,  latency_ms: 20}
+  TinyML: {size_kb: 100,    latency_ms: 10}

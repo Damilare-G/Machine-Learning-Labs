@@ -1,0 +1,3 @@
+variant,test_acc,size_KB,latency_b1_ms,latency_b128_ms,backend,threads,size_vs_fp32,speedup_b1,speedup_b128,acc_drop_pp
+baseline fp32,0.9254,3899.2,2.7759,125.437,-,4,1.0,1.0,1.0,0.0
+baseline static int8 (calib: 500 random train images),0.9239,990.4,1.7282,40.1163,fbgemm,4,0.254,1.61,3.13,0.15

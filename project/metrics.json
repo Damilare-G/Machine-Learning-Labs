@@ -1,0 +1,28 @@
+{
+  "dataset": "Fashion-MNIST",
+  "model": "BigCNN",
+  "checkpoint": "baseline.pt",
+  "seed": 42,
+  "test_accuracy": 0.9254,
+  "per_class_accuracy": [
+    0.882,
+    0.98,
+    0.902,
+    0.936,
+    0.923,
+    0.968,
+    0.741,
+    0.992,
+    0.986,
+    0.944
+  ],
+  "parameters": 997434,
+  "model_size_KB": 3899.2,
+  "latency_ms_batch1_median_of_100": 1.6715,
+  "constraints": {
+    "latency_ms_max": 50,
+    "size_MB_max": 5
+  },
+  "python": "3.11.8",
+  "torch": "2.3.1+cpu"
+}

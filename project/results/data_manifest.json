@@ -1,0 +1,60 @@
+{
+  "seed": 42,
+  "split": {
+    "train": 55000,
+    "val": 5000,
+    "test": 10000
+  },
+  "normalisation": {
+    "mean": 0.28556567430496216,
+    "std": 0.35272860527038574,
+    "fitted_on": "train split only"
+  },
+  "validation": {
+    "train_pool_shape": [
+      60000,
+      28,
+      28
+    ],
+    "test_shape": [
+      10000,
+      28,
+      28
+    ],
+    "dtype": "torch.uint8",
+    "pixel_min": 0,
+    "pixel_max": 255,
+    "labels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "class_counts_train_pool": [
+      6000,
+      6000,
+      6000,
+      6000,
+      6000,
+      6000,
+      6000,
+      6000,
+      6000,
+      6000
+    ]
+  },
+  "sha256_raw_train": "3753fb9900d2420771e0d8202a15cc68a323a124c2591393678d2791663c9d90",
+  "sha256_raw_val": "3172cb1c5c21efe919b4ade1aac78b175cb53d664c588d79d688f844308cc8fa",
+  "sha256_raw_test": "9a494dc49efeb996f4076c469b31cd058152067b1594ba6ab85dd739fce3775e",
+  "versions": {
+    "python": "3.11.8",
+    "torch": "2.3.1+cpu",
+    "numpy": "1.26.4"
+  }
+}

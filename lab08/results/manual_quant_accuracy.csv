@@ -1,0 +1,8 @@
+bits,scaling,test_acc
+float32,-,0.9254
+8,per-tensor,0.9255
+8,per-channel,0.925
+4,per-tensor,0.9225
+4,per-channel,0.925
+2,per-tensor,0.1197
+2,per-channel,0.3727

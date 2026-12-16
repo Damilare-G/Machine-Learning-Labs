@@ -1,0 +1,4 @@
+calibration_data,test_acc,acc_drop_vs_fp32_pp
+500 random training images (correct),0.9239,0.15
+500 Gaussian-noise images,0.9235,0.19
+500 images of ONE class (class 0),0.9239,0.15
