@@ -1,0 +1,43 @@
+# Lab 9 configuration. Use --quick on any script for a smoke test (NOT for final results).
+seed: 42
+warmup: 10                 # manual: warm-up 10
+reps: 100                  # manual: repetitions 100
+tail_reps: 1000            # supplementary run: p99 from only 100 samples is noisy, so also report 1000
+cold_calls: 20             # un-warmed first calls timed one by one (in this process)
+cold_probes: 5             # fresh Python processes that time their very first inference
+
+model: baseline.pt         # Lab 7 checkpoint (data/lab07/); its Lab 8 ONNX export is data/lab08/baseline.onnx
+
+throughput:
+  batch_sizes: [1, 2, 4, 8, 16, 32, 64, 128]
+  saturation_fraction: 0.95   # "stops improving" = first batch reaching this fraction of the best throughput
+  min_gain: 0.10              # ... or first batch whose next doubling gains less than this
+
+threads:
+  counts: [1, 2, 4, 8, max]   # "max" = logical CPUs of this machine; counts above that are skipped
+  batches: [1, 128]
+
+roofline:
+  matmul_sizes: [128, 256, 512, 1024, 2048]
+  reps: {128: 100, 256: 100, 512: 50, 1024: 20, 2048: 10}
+  warmup: 3
+  add_n_exp: 25               # element-wise add on N = 2**25 float32 (~134 MB per array, far bigger than any cache)
+  sweep_exps: [14, 16, 18, 20, 22, 24, 25, 26]   # bandwidth vs array size (shows cache vs DRAM)
+  threads: null               # null = all logical CPUs
+  cpu_model: "Intel Core i5-1135G7"
+  peak_gflops_fp32: 486.4
+  peak_mem_bw_gbs: 51.2
+  peak_source: "Intel ARK i5-1135G7 (4 cores; max turbo 4.20 GHz) and CPU-Monkey all-core turbo 3.80 GHz x 4 cores x 32 FP32 FLOPs/cycle/core (2 FMA units x 8 lanes x 2 ops, assumed); memory DDR4-3200 x 2 channels (assumed dual) x 8 bytes"
+
+energy:
+  country_iso_code: POL       # CodeCarbon offline mode uses this country's average grid carbon intensity
+  measure_power_secs: 1
+  train_epochs: 1
+  inference_images: 10000     # single-sample inferences in the inference run
+
+compare:
+  threads: 4                  # SAME thread count for PyTorch and ONNX Runtime (clamped to the CPU count)
+  trials: 10                  # independent trials per runtime -> run-to-run variation
+  reps_batch1: 100
+  reps_batch128: 30
+  bootstrap: 10000

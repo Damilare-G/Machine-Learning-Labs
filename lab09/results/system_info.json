@@ -1,0 +1,13 @@
+{
+  "cpu_model": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "machine": "AMD64",
+  "python": "3.11.8",
+  "torch": "2.3.1+cpu",
+  "torch_threads_default": 4,
+  "logical_cpus": 8,
+  "physical_cores": 4,
+  "on_ac_power": true,
+  "battery_percent": 68,
+  "onnxruntime": "1.18.0"
+}
