@@ -1,7 +1,7 @@
 # Lab 9 Report: Benchmarking and acceleration concepts
 
 **Student:** Damilare Oyefara
-**Commit hash (results and code):** `<paste output of git rev-parse --short HEAD>`
+**Commit hash (results and code):** `ba53dc6`
 **Protocol committed before measuring:** `<hash of the commit "Lab 9: benchmark protocol (before measurements)">`
 
 **Machine:** Intel Core i5-1135G7 (4 cores / 8 threads, Tiger Lake), 15.8 GB DDR4-3200 (2 of 2 slots used), Windows, laptop plugged in, power mode "Best performance".
