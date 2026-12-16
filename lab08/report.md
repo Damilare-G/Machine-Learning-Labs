@@ -1,7 +1,7 @@
 # Lab 8 Report: Quantization and Export
 
 **Student:** Damilare Oyefara
-**Commit hash:** `<paste output of git rev-parse --short HEAD>`
+**Commit hash:** `c1873cf`
 **Environment:** Python 3.11.8, torch 2.3.1+cpu, onnx 1.16.1, onnxruntime 1.18.0 (full list in `lab08/results/versions.txt`). Windows, Intel/AMD CPU, quantization backend **fbgemm**, 4 threads.
 
 ## 1. Goal
